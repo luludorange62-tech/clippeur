@@ -3,6 +3,7 @@
 # Tout arrêter : touch auto/STOP. Reprendre : rm auto/STOP.
 cd "$(dirname "$0")/.." || exit 1
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH" LANG="fr_FR.UTF-8"
+[ -d work/.venv/bin ] && export PATH="$PWD/work/.venv/bin:$PATH"     # le Python installé pour Clippeur, s'il existe
 ROLE="$1"
 case "$ROLE" in
   gerant)      MODELE=opus ;;

@@ -121,7 +121,7 @@ def main():
             sys.exit("titre de plus de 100 caractères")
         if "http" in o.legende or "www." in o.legende:
             sys.exit("pas de lien dans la légende")
-        if any(c["fichier"] == str(f) and c["compte"] == o.compte for c in etat["clips"]):
+        if any(c["fichier"] == str(f) and c["compte"] == o.compte and c["statut"] != "refusé" for c in etat["clips"]):
             sys.exit("ce clip est déjà dans la file pour ce compte")
         quand = datetime.fromisoformat(o.pas_avant) if o.pas_avant else maintenant
         quand = quand if quand.tzinfo else quand.astimezone()
@@ -135,7 +135,10 @@ def main():
             print(c["id"], c["statut"], c["pas_avant"][:16], c["titre"], c.get("lien") or "")
         print("en pause :", ", ".join(etat["pause"]) or "rien")
     elif o.cmd == "tour":
-        for c in dus(etat, maintenant):
+        partants = dus(etat, maintenant)
+        if partants and not o.essai:
+            cle()                                        # sans clé, on s'arrête avant de marquer un clip « en cours »
+        for c in partants:
             if o.essai:
                 print("partirait :", c["id"], c["titre"])
                 continue
